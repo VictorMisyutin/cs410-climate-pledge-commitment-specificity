@@ -1,3 +1,6 @@
-pymupdf
+pypdf
+scikit-learn
+numpy
+flask
+joblib
 datasets
-pandas

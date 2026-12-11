@@ -1,0 +1,75 @@
+<header>
+  <h1>Climate Pledge Specificity</h1>
+  <p>Each environmental commitment in a sustainability report is labelled specific or vague</p>
+</header>
+
+<main>
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  <div class="report-buttons">
+    @for (report of allReports(); track report.filename; let number = $index) {
+      <button [class.on]="number === selectedNumber()" (click)="selectedNumber.set(number)">
+        {{ report.company }}
+        <span [class]="report.tone">{{ report.specificity_score }}</span>
+      </button>
+    }
+  </div>
+
+  @if (!isLoading() && allReports().length === 0) {
+    <p>No reports yet. Add PDFs to data/reports or upload one below.</p>
+  }
+
+  @if (isLoading()) {
+    <p>Analyzing reports...</p>
+  } @else if (currentReport(); as report) {
+
+    <h2>{{ report.company }}</h2>
+
+    <div>
+      <span class="score">{{ report.specificity_score }}</span> / 100
+      <span [class]="report.tone">{{ report.rating }}</span>
+    </div>
+
+    <div class="bar">
+      <div class="fill" [class]="report.tone" [style.width.%]="report.specificity_score"></div>
+      <div class="goal"></div>
+    </div>
+
+    <p class="hint">The line marks 60, the "mostly specific" threshold.</p>
+    <p>{{ report.n_commitments }} commitments found in {{ report.n_sentences }} sentences. {{ report.n_specific }} ({{ report.pct_specific }}%) are specific.</p>
+
+    <div class="scroll">
+      <table>
+        <tr>
+          <th>Page</th>
+          <th>Commitment</th>
+          <th>Label</th>
+          <th>Why</th>
+        </tr>
+
+        @for (commitment of report.commitments; track commitment.text) {
+          <tr [class]="commitment.label">
+            <td>{{ commitment.page }}</td>
+            <td>{{ commitment.text }}</td>
+            <td>{{ commitment.label }}</td>
+            <td>{{ commitment.explanation }}</td>
+          </tr>
+        }
+      </table>
+    </div>
+  }
+
+  <div class="add-report">
+    <h3>Add a report</h3>
+    <p>
+      Find more at
+      <a href="https://www.sustainabilityreports.com" target="_blank">sustainabilityreports.com</a>,
+      download a PDF, and upload it here. It is saved to data/reports and analyzed.
+    </p>
+    <input type="file" accept=".pdf" multiple (change)="uploadReports($event)">
+  </div>
+
+</main>

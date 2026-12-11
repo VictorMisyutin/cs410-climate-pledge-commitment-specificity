@@ -1,0 +1,113 @@
+{
+ "company_words": [
+  "we",
+  "our",
+  "us",
+  "hershey",
+  "verizon",
+  "ge aerospace"
+ ],
+ "topic_terms": [
+  "emission",
+  "ghg",
+  "greenhouse gas",
+  "carbon",
+  "co2",
+  "net zero",
+  "net-zero",
+  "climate",
+  "renewable",
+  "solar",
+  "energy",
+  "electricity",
+  "fuel",
+  "water",
+  "biodiversity",
+  "packaging",
+  "waste",
+  "recycl",
+  "fleet"
+ ],
+ "commitment_patterns": [
+  "\\b(?:we|hershey|verizon|ge aerospace) (?:are |have |will |plan to |aim to )?(?:commit|committed|aim|aims|target|plan|plans|intend|intends|expect|expects|will|strive|continue)\\b",
+  "\\bour (?:goal|goals|target|targets|ambition|commitment|aim)\\b",
+  "\\bby (?:the end of )?(?:19|20)\\d{2}\\b",
+  "\\bwe (?:reduced|achieved|sourced|eliminated|increased|invested|installed)\\b"
+ ],
+ "action_stems": [
+  "reduc",
+  "switch",
+  "increas",
+  "invest",
+  "improv",
+  "eliminat",
+  "expand",
+  "install",
+  "deploy",
+  "achiev",
+  "sourc",
+  "plant",
+  "avoid",
+  "explor",
+  "support",
+  "optimiz",
+  "replac",
+  "purchas",
+  "develop",
+  "enhanc",
+  "decarboniz"
+ ],
+ "exclude_patterns": [
+  "^\\s*(?:for more|learn more|see |this report)",
+  "\\b(?:rcp\\s?\\d|ssp\\d|radiative forcing|warming scenario|this scenario)",
+  "^\\s*(?:the )?(?:tcfd|sbti|ipcc|iea|icao|astm|eu|paris agreement)\\b",
+  "\\b(?:may|might|could)\\b"
+ ],
+ "fixes": {
+  "netzero": "net-zero",
+  "T o ": "To ",
+  "W e ": "We ",
+  "oflife": "of-life",
+  "notill": "no-till"
+ },
+ "cues": {
+  "percentage": {
+   "pattern": "\\b\\d+(?:\\.\\d+)?\\s?(?:%|percent)",
+   "weight": 0.28,
+   "label": "states a percentage"
+  },
+  "quantity": {
+   "pattern": "\\b\\d[\\d,\\.]*\\s?(?:mt|tonnes?|tons?|co2e|mwh|hectares?|trees|million|billion|pounds?|gallons?)\\b",
+   "weight": 0.24,
+   "label": "states a measured quantity"
+  },
+  "target_year": {
+   "pattern": "\\bby (?:the end of )?(?:19|20)\\d{2}\\b",
+   "weight": 0.26,
+   "label": "names a target year"
+  },
+  "baseline": {
+   "pattern": "\\b(?:against|from|over|compared (?:with|to))\\s+(?:a |our |the )?(?:19|20)\\d{2}\\b",
+   "weight": 0.22,
+   "label": "names a baseline year"
+  },
+  "scope": {
+   "pattern": "\\bscope\\s?[123]\\b",
+   "weight": 0.16,
+   "label": "names an emissions scope"
+  },
+  "year": {
+   "pattern": "\\b(?:19|20)\\d{2}\\b",
+   "weight": 0.06,
+   "label": "mentions a year"
+  },
+  "hedge": {
+   "pattern": "\\b(?:aim to|aims to|aspire|strive|where possible|where feasible|where practicable|explore|exploring|seek to|intend to|support|promote|ambition|ongoing)\\b",
+   "weight": -0.12,
+   "label": "uses hedging language"
+  }
+ },
+ "rule_base": 0.42,
+ "model_weight": 0.6,
+ "specific_threshold": 0.5
+}
